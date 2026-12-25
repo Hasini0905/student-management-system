@@ -1,59 +1,61 @@
-# StudentManagementUi
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+# Student Management System
 
-## Development server
+An Angular-based Student Management System developed as a progressive frontend assignment.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Add new student records
+- View all students
+- Search students by name, email, or course
+- Edit existing student details
+- Delete students with confirmation
+- Reactive Forms with validation
+- Responsive dashboard UI
+- In-memory data storage
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Technologies Used
 
-## Code scaffolding
+- Angular 21
+- TypeScript
+- HTML5
+- CSS3
+- Angular Reactive Forms
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Project Structure
 
-```bash
-ng generate component component-name
-```
+src/app/
+- components/
+  - student-form/
+  - student-list/
+- dashboard/
+- models/
+- services/
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Installation and Setup
 
-```bash
-ng generate --help
-```
+Clone the repository:
 
-## Building
+    git clone YOUR_GITHUB_REPOSITORY_URL
 
-To build the project run:
+Navigate into the project:
 
-```bash
-ng build
-```
+    cd student-management-ui
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Install dependencies:
 
-## Running unit tests
+    npm install
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Run the application:
 
-```bash
-ng test
-```
+    ng serve -o
 
-## Running end-to-end tests
+Open http://localhost:4200/
 
-For end-to-end (e2e) testing, run:
+## Data Storage
 
-```bash
-ng e2e
-```
+This version uses an in-memory service. Student records are cleared when the browser is refreshed.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Author
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Hasini
