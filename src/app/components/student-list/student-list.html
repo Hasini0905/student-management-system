@@ -1,0 +1,63 @@
+
+<h2>Student List</h2>
+
+<!-- Search student -->
+<input
+  type="text"
+  placeholder="Search by name, email or course..."
+  [value]="searchText"
+  (input)="onSearch($event)"
+>
+
+@if (filteredStudents.length > 0) {
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Age</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (student of filteredStudents; track student.id) {
+
+        <tr>
+          <td>{{ student.id }}</td>
+          <td>{{ student.fullName }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.course }}</td>
+          <td>{{ student.age }}</td>
+
+          <td>
+            <button
+              type="button"
+              (click)="editStudent(student)">
+              Edit
+            </button>
+
+            <button
+              type="button"
+              (click)="deleteStudent(student.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+      }
+    </tbody>
+  </table>
+
+} @else {
+
+  @if (searchText.length > 0) {
+    <p>No matching students found.</p>
+  } @else {
+    <p>No students available.</p>
+  }
+
+}

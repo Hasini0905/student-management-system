@@ -1,0 +1,57 @@
+
+:host {
+  display: block;
+}
+
+h2 {
+  color: #263247;
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #dce1eb;
+  border-radius: 7px;
+}
+
+small {
+  color: #d93025;
+  grid-column: span 2;
+}
+
+button {
+  padding: 11px 18px;
+  background: #5369e8;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #4054cf;
+}
+
+@media (max-width: 550px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  small {
+    grid-column: span 1;
+  }
+}

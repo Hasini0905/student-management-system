@@ -1,0 +1,78 @@
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">S</span>
+      <span>StudentHub</span>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav>
+      <a href="#overview" class="nav-link active">Dashboard</a>
+      <a href="#add-student" class="nav-link">Add Student</a>
+      <a href="#student-list" class="nav-link">Student List</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Student Management System
+      <small>Angular Application</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT MANAGEMENT</p>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="profile">Admin</div>
+    </header>
+
+    <section id="overview" class="welcome">
+      <div>
+        <h2>Welcome to StudentHub!</h2>
+        <p>Manage student information in one place.</p>
+      </div>
+      <span class="welcome-icon">🎓</span>
+    </section>
+
+    <section class="summary-cards">
+
+      <div class="summary-card">
+        <span class="card-icon">👨‍🎓</span>
+        <p>Total Students</p>
+        <h2>{{ totalStudents }}</h2>
+      </div>
+
+      <div class="summary-card">
+        <span class="card-icon">➕</span>
+        <p>Student Registration</p>
+        <h2>Add</h2>
+      </div>
+
+      <div class="summary-card">
+        <span class="card-icon">🔍</span>
+        <p>Student Directory</p>
+        <h2>Search</h2>
+      </div>
+
+    </section>
+
+    <section id="add-student" class="content-card">
+      <app-student-form
+        (studentSaved)="refreshStudentList()">
+      </app-student-form>
+    </section>
+
+    <section id="student-list" class="content-card">
+      <app-student-list
+        (editRequested)="editStudent($event)"
+        (studentsChanged)="updateStudentCount($event)">
+      </app-student-list>
+    </section>
+
+  </main>
+</div>

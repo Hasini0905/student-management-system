@@ -1,0 +1,41 @@
+
+<h2>{{ isEditMode ? 'Edit Student' : 'Add Student' }}</h2>
+
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+
+  <label>Student ID</label>
+  <input type="number" formControlName="id">
+
+  <label>Full Name</label>
+  <input type="text" formControlName="fullName">
+
+  @if (studentForm.controls.fullName.invalid &&
+       studentForm.controls.fullName.touched) {
+    <small>Full name is required.</small>
+  }
+
+  <label>Email</label>
+  <input type="email" formControlName="email">
+
+  @if (studentForm.controls.email.invalid &&
+       studentForm.controls.email.touched) {
+    <small>Enter a valid email.</small>
+  }
+
+  <label>Course</label>
+  <input type="text" formControlName="course">
+
+  <label>Age</label>
+  <input type="number" formControlName="age">
+
+  <button type="submit">
+    {{ isEditMode ? 'Update Student' : 'Save Student' }}
+  </button>
+
+  @if (isEditMode) {
+    <button type="button" (click)="cancelEdit()">
+      Cancel
+    </button>
+  }
+
+</form>
